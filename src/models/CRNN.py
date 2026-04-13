@@ -47,7 +47,7 @@ class CRNN(nn.Module):
         conv_relu(6, True)
         self.cnn = cnn
 
-        # Tính output width sau CNN (dành cho input_lengths)
+        # Calculate output width after CNN (for input_lengths)
         self.img_h = img_h
         self.nclass = nclass
 
@@ -63,4 +63,4 @@ class CRNN(nn.Module):
         x = x.squeeze(2)  # (B, 512, W')
         x = x.permute(2, 0, 1)  # (W', B, 512) → (T, B, C)
         x = self.rnn(x)  # (T, B, nclass)
-        return x  # logits, chưa softmax
+        return x  # logits, not yet softmax

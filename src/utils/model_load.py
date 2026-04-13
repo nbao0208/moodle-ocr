@@ -13,7 +13,7 @@ def build_vocab_from_annotations(annotations_dir):
                     continue
                 _, label = line.split("\t", 1)
                 chars.update(label)
-    # Sắp xếp để đảm bảo reproducible
+    # Sort to ensure reproducibility
     vocab = ["<BLANK>"] + sorted(chars)
     return vocab
 
